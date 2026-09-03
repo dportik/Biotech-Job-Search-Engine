@@ -61,7 +61,7 @@ class CareerPageAdapter(BaseAdapter):
             target_host=urlparse(href).netloc
             if target_host!=host and not any(d in target_host or d in href for d in EXTERNAL_JOB_HOST_HINTS): continue
             if not any(k in href.lower() for k in ["/job","/career","/position","/opening","apply"]): continue
-            title=text[:180]; location=""; desc=""; raw={}; sid=hashlib.sha1(href.encode()).hexdigest()[:16]
+            title=text[:180]; location=company.get("default_location",""); desc=""; raw={}; sid=hashlib.sha1(href.encode()).hexdigest()[:16]
             if used<budget:
                 used+=1
                 try:
@@ -101,6 +101,7 @@ class CareerPageAdapter(BaseAdapter):
                     if nxt and nxt.name not in {"h4","h5"}:
                         txt=nxt.get_text(" ",strip=True)
                         if 0 < len(txt) < 120: loc=txt
+                    loc=loc or company.get("default_location","")
                     sid=hashlib.sha1((url+title+loc).encode()).hexdigest()[:16]
                     synthetic=url+"#"+re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")
                     if synthetic in emitted: continue
