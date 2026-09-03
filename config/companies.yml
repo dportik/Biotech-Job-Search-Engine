@@ -1926,3 +1926,24 @@ companies:
   focus: biodefense/antiviral therapeutics
   enabled: true
   diagnostic: false
+- name: Aignostics
+  priority: Tier 1
+  platform: teamtailor
+  board: aignostics
+  focus: AI digital pathology
+  enabled: true
+  diagnostic: false
+- name: DNA Script
+  priority: Tier 2
+  platform: greenhouse
+  board: dnascript
+  focus: enzymatic DNA synthesis/genomics
+  enabled: true
+  diagnostic: false
+- name: Relation Therapeutics
+  priority: Tier 1
+  platform: ashby
+  board: relationrx
+  focus: AI drug discovery/computational biology
+  enabled: true
+  diagnostic: false
