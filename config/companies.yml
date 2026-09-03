@@ -1764,12 +1764,11 @@ companies:
   enabled: true
   diagnostic: false
 - name: Owkin
-  priority: Tier 2
-  focus: AI; multimodal biology; oncology
-  platform: browser_career
+  priority: Tier 1
+  focus: AI; multimodal biology; oncology; biomedical data science
+  platform: ashby
   board: owkin
   enabled: true
-  url: https://www.owkin.com/careers
   diagnostic: false
 - name: Flatiron Health
   priority: Tier 2
@@ -1855,5 +1854,75 @@ companies:
   focus: spatial transcriptomics; genomics
   platform: browser_career
   url: https://resolvebiosciences.com/careers/
+  enabled: true
+  diagnostic: false
+- name: Sobi (Swedish Orphan Biovitrum)
+  priority: Tier 2
+  platform: smartrecruiters
+  board: Sobi
+  focus: rare disease/hematology
+  enabled: true
+  diagnostic: false
+- name: Enpicom
+  priority: Tier 1
+  platform: recruitee
+  board: enpicom
+  focus: immunogenomics bioinformatics software
+  enabled: true
+  diagnostic: false
+- name: GenDx
+  priority: Tier 1
+  platform: career_page
+  url: https://www.gendx.com/about-us/careers/
+  focus: transplant diagnostics/NGS bioinformatics
+  default_location: Utrecht, Netherlands
+  enabled: true
+  diagnostic: false
+- name: Galapagos NV
+  priority: Tier 2
+  platform: recruitee
+  board: glpg
+  focus: computational biology/drug discovery
+  enabled: true
+  zero_result_verified: false
+  diagnostic: false
+- name: Genmab
+  priority: Tier 2
+  platform: workday
+  host: genmab.wd3.myworkdayjobs.com
+  tenant: genmab
+  board: Genmab_Careers_Site
+  focus: antibody therapeutics/computational biology
+  enabled: true
+  page_size: 20
+  max_pages: 50
+  zero_result_verified: false
+  diagnostic: false
+- name: ProQR Therapeutics
+  priority: Tier 2
+  platform: teamtailor
+  board: proqrtherapeuticsbv
+  focus: RNA editing therapeutics
+  enabled: true
+  diagnostic: false
+- name: Cradle
+  priority: Tier 1
+  platform: ashby
+  board: cradlebio
+  focus: AI protein design/generative biology
+  enabled: true
+  diagnostic: false
+- name: Aqemia
+  priority: Tier 2
+  platform: lever
+  board: aqemia.com
+  focus: AI drug discovery/computational chemistry
+  enabled: true
+  diagnostic: false
+- name: Leyden Labs
+  priority: Tier 2
+  platform: recruitee
+  board: leydenlabs
+  focus: biodefense/antiviral therapeutics
   enabled: true
   diagnostic: false
