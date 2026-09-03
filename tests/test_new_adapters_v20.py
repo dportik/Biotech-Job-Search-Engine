@@ -3,6 +3,7 @@ from biotech_jobs.adapters.gem import GemAdapter
 from biotech_jobs.adapters.recruitee import RecruiteeAdapter
 from biotech_jobs.adapters.oracle import OracleAdapter
 from biotech_jobs.adapters.career_page import CareerPageAdapter
+from biotech_jobs.adapters.teamtailor import TeamtailorAdapter
 
 class Resp:
     def __init__(self, text='', data=None, status=200): self.text=text; self._data=data; self.status_code=status
@@ -57,3 +58,19 @@ def test_career_page_seed_and_jsonld():
     jobs=list(a.fetch({'name':'Metabiomics','url':url,'default_location':'Carlsbad, CA','seed_titles':['Director of Bioinformatics']}))
     titles={j.title for j in jobs}
     assert 'Senior Microbiome Data Scientist' in titles and 'Director of Bioinformatics' in titles
+
+def test_teamtailor_jsonfeed_normalization(monkeypatch):
+    a=TeamtailorAdapter()
+    feed={'items':[{
+        'id':'365d33f4','title':'Associate Director Biostatistics',
+        'url':'https://example.teamtailor.com/jobs/1-associate-director-biostatistics',
+        'date_published':'2026-08-20T15:37:43+02:00',
+        'content_html':'<p>Genomics and biostatistics role.</p>',
+        '_jobposting':{'jobLocation':[{'address':{'addressLocality':'Leiden','addressRegion':'Netherlands','addressCountry':'NL'}}]},
+    }]}
+    monkeypatch.setattr(a,'get_json',lambda url:feed)
+    jobs=list(a.fetch({'name':'ProQR Therapeutics','board':'example'}))
+    assert len(jobs)==1
+    j=jobs[0]
+    assert j.title=='Associate Director Biostatistics' and 'Leiden' in j.location and 'Netherlands' in j.location
+    assert j.description=='Genomics and biostatistics role.'
