@@ -24,6 +24,7 @@ from .icims import ICIMSAdapter
 from .promega import PromegaAdapter
 from .eligo import EligoAdapter
 from .teamtailor import TeamtailorAdapter
+from .personio import PersonioAdapter
 
 ADAPTERS = {
     "greenhouse": GreenhouseAdapter,
@@ -52,4 +53,5 @@ ADAPTERS = {
     "promega": PromegaAdapter,
     "eligo": EligoAdapter,
     "teamtailor": TeamtailorAdapter,
+    "personio": PersonioAdapter,
 }

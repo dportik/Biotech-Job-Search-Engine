@@ -4,12 +4,15 @@ from biotech_jobs.adapters.recruitee import RecruiteeAdapter
 from biotech_jobs.adapters.oracle import OracleAdapter
 from biotech_jobs.adapters.career_page import CareerPageAdapter
 from biotech_jobs.adapters.teamtailor import TeamtailorAdapter
+from biotech_jobs.adapters.personio import PersonioAdapter
 
 class Resp:
     def __init__(self, text='', data=None, status=200): self.text=text; self._data=data; self.status_code=status
     def raise_for_status(self):
         if self.status_code >= 400: raise RuntimeError(self.status_code)
     def json(self): return self._data
+    @property
+    def content(self): return self.text.encode()
 
 class Session:
     def __init__(self, mapping): self.mapping=mapping
@@ -74,3 +77,27 @@ def test_teamtailor_jsonfeed_normalization(monkeypatch):
     j=jobs[0]
     assert j.title=='Associate Director Biostatistics' and 'Leiden' in j.location and 'Netherlands' in j.location
     assert j.description=='Genomics and biostatistics role.'
+
+def test_personio_xml_normalization():
+    url='https://example.jobs.personio.de/xml'
+    xml='''<?xml version="1.0" encoding="UTF-8"?>
+<workzag-jobs>
+<position>
+    <id>42</id>
+    <office>Berlin</office>
+    <additionalOffices><office>Munich</office></additionalOffices>
+    <department>Bioinformatics</department>
+    <recruitingCategory>Science</recruitingCategory>
+    <name>Computational Biologist</name>
+    <employmentType>permanent</employmentType>
+    <seniority>experienced</seniority>
+    <yearsOfExperience>3-5</yearsOfExperience>
+    <createdAt>2026-01-01T00:00:00+00:00</createdAt>
+</position>
+</workzag-jobs>'''
+    a=PersonioAdapter(); a.session=Session({url:Resp(xml)})
+    jobs=list(a.fetch({'name':'ExampleBio','board':'example'}))
+    assert len(jobs)==1
+    j=jobs[0]
+    assert j.title=='Computational Biologist' and 'Berlin' in j.location and 'Munich' in j.location
+    assert j.url=='https://example.jobs.personio.de/job/42' and j.department=='Bioinformatics'
