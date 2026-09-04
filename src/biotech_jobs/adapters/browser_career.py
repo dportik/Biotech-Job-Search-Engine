@@ -154,7 +154,7 @@ class BrowserCareerPageAdapter(BaseAdapter):
                 try:
                     rr=self.session.get(href,timeout=self.timeout,allow_redirects=True); rr.raise_for_status()
                     soup=BeautifulSoup(rr.text,"html.parser")
-                    h1=soup.find(["h1","h2"])
+                    h1=soup.find("h1") or soup.find("h2")
                     if h1 and len(h1.get_text(" ",strip=True)) < 200:
                         title=h1.get_text(" ",strip=True)
                     desc=soup.get_text(" ",strip=True)[:16000]

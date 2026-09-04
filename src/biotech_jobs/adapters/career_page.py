@@ -70,7 +70,7 @@ class CareerPageAdapter(BaseAdapter):
                     if x:
                         j=_from_jsonld(company,x,href); emitted.add(j.url); yield j; continue
                     desc=ss.get_text(" ",strip=True)[:12000]
-                    h1=ss.find(["h1","h2"])
+                    h1=ss.find("h1") or ss.find("h2")
                     if h1 and TITLE_HINT.search(h1.get_text(" ",strip=True)): title=h1.get_text(" ",strip=True)[:180]
                 except Exception: pass
             emitted.add(href)
