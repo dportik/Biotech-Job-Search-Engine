@@ -2069,3 +2069,52 @@ companies:
   page_size: 20
   max_pages: 200
   diagnostic: false
+- name: Pharming Group
+  priority: Tier 2
+  focus: rare disease biopharmaceuticals
+  platform: browser_career
+  url: https://careers.pharming.com/go/All-jobs/9002855/
+  render_wait_ms: 5000
+  scroll_passes: 5
+  follow_entry_links: true
+  enabled: true
+  diagnostic: false
+- name: uniQure
+  priority: Tier 1
+  focus: gene therapy
+  platform: browser_career
+  url: https://www.uniqure.com/culture-careers/job-opportunities
+  render_wait_ms: 5000
+  scroll_passes: 5
+  follow_entry_links: true
+  enabled: true
+  diagnostic: false
+- name: SkylineDx
+  priority: Tier 2
+  focus: molecular diagnostics/oncology
+  platform: browser_career
+  url: https://www.skylinedx.com/jobs
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: Byondis
+  priority: Tier 2
+  focus: antibody-drug conjugates/oncology
+  platform: browser_career
+  url: https://careers.byondis.com/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: Citryll
+  priority: Tier 1
+  focus: NETosis-targeted immunology
+  platform: browser_career
+  url: https://citryll.com/careers/
+  render_wait_ms: 5000
+  scroll_passes: 3
+  enabled: true
+  diagnostic: false
