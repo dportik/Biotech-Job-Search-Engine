@@ -2118,3 +2118,47 @@ companies:
   scroll_passes: 3
   enabled: true
   diagnostic: false
+- name: Sanquin
+  priority: Tier 1
+  focus: blood/immunology research
+  platform: browser_career
+  url: https://www.sanquin.nl/en/working-at/vacancies?page=0
+  render_wait_ms: 6000
+  scroll_passes: 4
+  enabled: true
+  diagnostic: false
+- name: VectorY Therapeutics
+  priority: Tier 1
+  focus: gene therapy/AAV vectors
+  platform: browser_career
+  url: https://www.vectorytx.com/careers
+  render_wait_ms: 5000
+  scroll_passes: 4
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: Servier Nederland
+  priority: Tier 2
+  focus: pharma (oncology/hematology)
+  platform: browser_career
+  url: https://servier.nl/vacature-key-account-manager/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: BioNTech
+  priority: Tier 2
+  focus: mRNA therapeutics/vaccines (incl. former CureVac operations)
+  platform: successfactors
+  url: https://jobs.biontech.com/
+  page_size: 25
+  max_pages: 10
+  diagnostic: false
+- name: Novo Nordisk
+  priority: Tier 2
+  platform: successfactors
+  url: https://careers.novonordisk.com/
+  page_size: 25
+  max_pages: 10
+  diagnostic: false
