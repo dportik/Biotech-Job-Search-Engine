@@ -2003,3 +2003,69 @@ companies:
   enabled: true
   zero_result_verified: true
   diagnostic: false
+- name: Merck KGaA
+  priority: Tier 2
+  focus: pharma R&D
+  platform: browser_career
+  url: https://careers.merckgroup.com/global/en/search-results
+  render_wait_ms: 5000
+  scroll_passes: 5
+  enabled: true
+  diagnostic: false
+- name: UCB
+  priority: Tier 2
+  focus: pharma/biologics
+  platform: browser_career
+  url: https://careers.ucb.com/global/en/search-results
+  render_wait_ms: 5000
+  scroll_passes: 5
+  enabled: true
+  diagnostic: false
+- name: Sanofi
+  priority: Tier 2
+  focus: pharma R&D
+  platform: browser_career
+  url: https://www.sanofi.com/en/careers
+  render_wait_ms: 4000
+  scroll_passes: 4
+  enabled: true
+  diagnostic: false
+- name: Orion Corporation
+  priority: Tier 2
+  focus: pharma (Finland)
+  platform: browser_career
+  url: https://www.orion.fi/en/careers/
+  render_wait_ms: 4000
+  scroll_passes: 4
+  enabled: true
+  diagnostic: false
+- name: Ncardia
+  priority: Tier 1
+  focus: iPSC technology/stem cell science
+  platform: browser_career
+  url: https://ncardia.com/careers/
+  render_wait_ms: 4500
+  scroll_passes: 4
+  enabled: true
+  diagnostic: false
+- name: Ipsen
+  priority: Tier 2
+  platform: workday
+  host: ipsen.wd103.myworkdayjobs.com
+  tenant: ipsen
+  board: Ipsen_Careers
+  enabled: true
+  page_size: 20
+  max_pages: 200
+  diagnostic: false
+- name: Zealand Pharma
+  priority: Tier 2
+  focus: peptide therapeutics
+  platform: workday
+  host: zealandpharma.wd3.myworkdayjobs.com
+  tenant: zealandpharma
+  board: External
+  enabled: true
+  page_size: 20
+  max_pages: 200
+  diagnostic: false
