@@ -44,7 +44,7 @@ class BrowserCareerPageAdapter(BaseAdapter):
         url=company["url"]
         max_detail=int(company.get("max_detail_requests",30))
         root_host=urlparse(url).netloc
-        discovered=[]; seen=set(); frames_seen=0
+        discovered=[]; seen=set(); frames_seen=0; pages_visited=1
         with sync_playwright() as pw:
             browser=pw.chromium.launch(headless=True)
             page=browser.new_page()
@@ -94,16 +94,21 @@ class BrowserCareerPageAdapter(BaseAdapter):
                 collect_from_frames(page.frames,url)
                 if company.get("browser_pagination"):
                     maxp=int(company.get("max_browser_pages",4))
+                    next_text=re.compile(r"^(next|next page|>|›|»|load more|show more|view more( jobs)?)$",re.I)
                     for _page_no in range(2,maxp+1):
                         try:
-                            nxt=page.locator("a",has_text=re.compile(r"^(next|>|›|»)$",re.I))
+                            nxt=page.locator("a, button",has_text=next_text)
+                            if nxt.count()==0:
+                                nxt=page.locator('[aria-label*="next" i]:visible, [aria-label*="load more" i]:visible')
                             if nxt.count()==0: break
                             href=nxt.first.get_attribute("href")
                             if href:
                                 page.goto(urljoin(page.url,href),wait_until="domcontentloaded",timeout=max(30000,self.timeout*1000))
                             else:
+                                nxt.first.scroll_into_view_if_needed()
                                 nxt.first.click()
-                                page.wait_for_timeout(1500)
+                                page.wait_for_timeout(1800)
+                            pages_visited+=1
                             collect_from_frames(page.frames,page.url)
                         except Exception:
                             break
@@ -135,7 +140,7 @@ class BrowserCareerPageAdapter(BaseAdapter):
                 if browser_error is not None:
                     raise browser_error
 
-        self.last_stats={"pages":1,"details_enriched":0,"frames":frames_seen,"links_discovered":len(discovered)}
+        self.last_stats={"pages":pages_visited,"details_enriched":0,"frames":frames_seen,"links_discovered":len(discovered)}
         if company.get("log_external_links"):
             try:
                 ext=[]
