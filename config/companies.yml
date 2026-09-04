@@ -886,15 +886,12 @@ companies:
   diagnostic: false
 - name: Thermo Fisher Scientific
   priority: Tier 2
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 3
+  platform: phenompeople
   enabled: true
   url: https://jobs.thermofisher.com/global/en/search-results
   focus: sequencing/life-science tools
-  render_wait_ms: 4000
-  scroll_passes: 6
-  max_detail_requests: 30
+  max_pages: 150
+  company_timeout: 150
   note: Dynamic enterprise careers search; rendered browser collector used instead
     of static page parser.
   diagnostic: false
@@ -1033,11 +1030,11 @@ companies:
 - name: Labcorp
   priority: Tier 2
   focus: clinical genomics; diagnostics
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 3
+  platform: phenompeople
   url: https://careers.labcorp.com/global/en/search-results
   enabled: true
+  max_pages: 150
+  company_timeout: 150
   diagnostic: false
 - name: Quest Diagnostics
   priority: Tier 2
@@ -2108,24 +2105,20 @@ companies:
 - name: Merck KGaA
   priority: Tier 2
   focus: pharma R&D
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 3
+  platform: phenompeople
   url: https://careers.merckgroup.com/global/en/search-results
-  render_wait_ms: 5000
-  scroll_passes: 5
   enabled: true
+  max_pages: 150
+  company_timeout: 150
   diagnostic: false
 - name: UCB
   priority: Tier 2
   focus: pharma/biologics
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 3
+  platform: phenompeople
   url: https://careers.ucb.com/global/en/search-results
-  render_wait_ms: 5000
-  scroll_passes: 5
   enabled: true
+  max_pages: 150
+  company_timeout: 150
   diagnostic: false
 - name: Sanofi
   priority: Tier 2
