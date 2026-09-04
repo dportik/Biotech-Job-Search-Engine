@@ -60,7 +60,7 @@ class CareerPageAdapter(BaseAdapter):
             if href in emitted or href.rstrip('/')==url.rstrip('/') or not text or not TITLE_HINT.search(text): continue
             target_host=urlparse(href).netloc
             if target_host!=host and not any(d in target_host or d in href for d in EXTERNAL_JOB_HOST_HINTS): continue
-            if not any(k in href.lower() for k in ["/job","/career","/position","/opening","apply"]): continue
+            if not any(k in href.lower() for k in ["/job","/career","/position","/opening","/vacancy","/vacature","apply"]): continue
             title=text[:180]; location=company.get("default_location",""); desc=""; raw={}; sid=hashlib.sha1(href.encode()).hexdigest()[:16]
             if used<budget:
                 used+=1

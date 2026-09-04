@@ -6,7 +6,7 @@ from .base import BaseAdapter
 from biotech_jobs.models import Job
 
 TITLE_HINT = re.compile(r"bioinform|computational|scientist|data science|data scientist|genomic|microbiom|metagenom|informatics|algorithm|research|director|manager|engineer|application|developer|analyst", re.I)
-JOB_HREF = re.compile(r"(/job/|/jobs/|/position/|/positions/|/opening/|/openings/|jobid=|gh_jid=|jobId=|requisition|careersection)", re.I)
+JOB_HREF = re.compile(r"(/job/|/jobs/|/position/|/positions/|/opening/|/openings/|/vacancy/|/vacancies/|/vacature/|/vacatures/|jobid=|gh_jid=|jobId=|requisition|careersection)", re.I)
 DEFAULT_ENTRY_TEXT = r"(search jobs|view all jobs|current opportunities|current openings|explore job opportunities|explore open positions|view openings|job openings|open roles|see current opportunities|view our open roles|find job openings|view and apply to open positions|career center)"
 ENTRY_TEXT = re.compile(DEFAULT_ENTRY_TEXT, re.I)
 ATS_HOSTS = ("greenhouse.io","lever.co","ashbyhq.com","gem.com","myworkdayjobs.com","oraclecloud.com","smartrecruiters.com","successfactors.com","phenompeople.com","icims.com","jibecdn.com","workforcenow.adp.com","jobvite.com","breezy.hr")
@@ -146,8 +146,10 @@ class BrowserCareerPageAdapter(BaseAdapter):
         used=0
         for label,href in discovered:
             title=label; location=""; desc=""; raw={"listing_url":url}
-            # Enrich likely relevant jobs. Non-relevant postings are still retained for board-health tracking.
-            if TITLE_HINT.search(title or "") and used < max_detail:
+            # Enrich likely relevant jobs, or any link whose URL structurally looks like a job
+            # posting even when its visible text is a generic CTA ("View vacancy", "Apply now").
+            # Non-relevant postings are still retained for board-health tracking.
+            if (TITLE_HINT.search(title or "") or JOB_HREF.search(href or "")) and used < max_detail:
                 used += 1
                 try:
                     rr=self.session.get(href,timeout=self.timeout,allow_redirects=True); rr.raise_for_status()
