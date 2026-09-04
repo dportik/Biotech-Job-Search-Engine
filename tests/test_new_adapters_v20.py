@@ -5,6 +5,7 @@ from biotech_jobs.adapters.oracle import OracleAdapter
 from biotech_jobs.adapters.career_page import CareerPageAdapter
 from biotech_jobs.adapters.teamtailor import TeamtailorAdapter
 from biotech_jobs.adapters.personio import PersonioAdapter
+from biotech_jobs.adapters.phenompeople import PhenomPeopleAdapter
 
 class Resp:
     def __init__(self, text='', data=None, status=200): self.text=text; self._data=data; self.status_code=status
@@ -101,3 +102,25 @@ def test_personio_xml_normalization():
     j=jobs[0]
     assert j.title=='Computational Biologist' and 'Berlin' in j.location and 'Munich' in j.location
     assert j.url=='https://example.jobs.personio.de/job/42' and j.department=='Bioinformatics'
+
+def test_phenompeople_pagination(monkeypatch):
+    def page_html(job_ids):
+        jobs=[{"jobId":str(i),"title":f"Bioinformatics Scientist {i}","cityStateCountry":"Berlin, Germany",
+               "descriptionTeaser":"genomics NGS","department":"R&D","type":"Full-time","postedDate":"2026-01-01"} for i in job_ids]
+        import json
+        return f'<script>var phApp = {{"jobs":{json.dumps(jobs)},"totalJobs":"100"}};</script>'
+    calls=[]
+    class Resp2:
+        def __init__(self, text): self.text=text
+        def raise_for_status(self): pass
+    class Session2:
+        def get(self, url, params=None, **kwargs):
+            calls.append(params)
+            offset = (params or {}).get("from", 0)
+            return Resp2(page_html([1,2,3]) if offset==0 else page_html([]))
+    a=PhenomPeopleAdapter(); a.session=Session2()
+    jobs=list(a.fetch({'name':'ExampleCo','url':'https://careers.example.com/global/en/search-results','page_size':3}))
+    assert len(jobs)==3
+    assert jobs[0].title=='Bioinformatics Scientist 1' and jobs[0].location=='Berlin, Germany'
+    assert jobs[0].url=='https://careers.example.com/global/en/job/1/bioinformatics-scientist-1'
+    assert len(calls)==2  # stopped after the second (empty) page
