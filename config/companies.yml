@@ -2025,9 +2025,9 @@ companies:
   priority: Tier 2
   focus: pharma R&D
   platform: browser_career
-  url: https://www.sanofi.com/en/careers
-  render_wait_ms: 4000
-  scroll_passes: 4
+  url: https://jobs.sanofi.com/en/search-jobs
+  render_wait_ms: 6000
+  scroll_passes: 5
   enabled: true
   diagnostic: false
 - name: Orion Corporation
