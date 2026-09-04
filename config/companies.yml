@@ -1947,3 +1947,59 @@ companies:
   focus: AI drug discovery/computational biology
   enabled: true
   diagnostic: false
+- name: argenx
+  priority: Tier 1
+  platform: workday
+  host: argenx.wd3.myworkdayjobs.com
+  tenant: argenx
+  board: External_Careers
+  focus: immunology/antibody therapeutics
+  enabled: true
+  page_size: 20
+  max_pages: 50
+  diagnostic: false
+- name: GenomeScan
+  priority: Tier 1
+  platform: recruitee
+  board: genomescan
+  focus: NGS sequencing services/bioinformatics
+  enabled: true
+  diagnostic: false
+- name: Hartwig Medical Foundation
+  priority: Tier 1
+  focus: cancer genomics/data
+  platform: browser_career
+  url: https://www.hartwigmedicalfoundation.nl/en/vacancies/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  diagnostic: false
+- name: KeyGene
+  priority: Tier 2
+  focus: plant genomics/bioinformatics
+  platform: browser_career
+  url: https://www.keygene.com/careers/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  diagnostic: false
+- name: ZoBio
+  priority: Tier 2
+  focus: structure-based drug design/computational chemistry
+  platform: browser_career
+  url: https://www.zobio.com/careers/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: BaseClear
+  priority: Tier 1
+  focus: microbial genomics/sequencing services
+  platform: browser_career
+  url: https://www.baseclear.com/career/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
