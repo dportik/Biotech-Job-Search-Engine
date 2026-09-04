@@ -756,16 +756,10 @@ companies:
   diagnostic: false
 - name: GeneDx
   priority: Tier 1
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
+  platform: greenhouse
+  board: genedx
   enabled: true
-  url: https://www.genedx.com/careers/openings
   focus: clinical genomics
-  render_wait_ms: 4000
-  scroll_passes: 5
-  max_detail_requests: 30
   note: GeneDx recruiting uses Greenhouse communications but the current openings
     page is client-rendered; browser collector discovers rendered job links.
   diagnostic: false
@@ -1167,15 +1161,10 @@ companies:
 - name: MyOme
   priority: Tier 1
   focus: clinical genomics; whole-genome analysis
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
-  url: https://myome.com/about-us/careers
+  platform: greenhouse
+  board: myome
   enabled: true
   diagnostic: false
-  follow_entry_links: true
-  render_wait_ms: 3500
   note: Current careers page advertises open positions and contains Greenhouse integration.
 - name: Microbiome Insights
   priority: Tier 1
@@ -1536,14 +1525,10 @@ companies:
 - name: eGenesis
   priority: Tier 2
   focus: gene editing; xenotransplantation
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
-  url: https://egenesisbio.com/careers
+  platform: lever
+  board: egenesisbio
   enabled: true
   diagnostic: false
-  render_wait_ms: 4000
 - name: Arbor Biotechnologies
   priority: Tier 1
   focus: CRISPR; computational discovery
@@ -1578,12 +1563,13 @@ companies:
 - name: Sarepta Therapeutics
   priority: Tier 2
   focus: genetic medicine; RNA; gene therapy
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
-  url: https://www.sarepta.com/join-us
+  platform: workday
+  host: sarepta.wd5.myworkdayjobs.com
+  tenant: sarepta
+  board: sarepta_external
   enabled: true
+  page_size: 20
+  max_pages: 50
   diagnostic: false
 - name: Ionis Pharmaceuticals
   priority: Tier 2
@@ -1761,11 +1747,8 @@ companies:
 - name: Iovance Biotherapeutics
   priority: Tier 3
   focus: cell therapy; oncology
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
-  url: https://www.iovance.com/careers/
+  platform: greenhouse
+  board: iovancebiotherapeutics
   enabled: true
   diagnostic: false
 - name: ImmunityBio
@@ -1793,24 +1776,19 @@ companies:
 - name: IDEAYA Biosciences
   priority: Tier 2
   focus: precision oncology; biomarkers
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
-  board: ideayabiosciences
+  platform: workday
+  host: ideayabio.wd501.myworkdayjobs.com
+  tenant: ideayabio
+  board: External
   enabled: true
-  url: https://www.ideayabio.com/careers
-  diagnostic: false
+  page_size: 20
+  max_pages: 50
 - name: Nurix Therapeutics
   priority: Tier 2
   focus: targeted protein degradation; genomics
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
-  board: nurixtx
+  platform: greenhouse
+  board: nurix
   enabled: true
-  url: https://www.nurixtx.com/explore-jobs/
   heading_jobs: true
   diagnostic: false
   render_wait_ms: 4000
@@ -2245,14 +2223,8 @@ companies:
 - name: uniQure
   priority: Tier 1
   focus: gene therapy
-  platform: browser_career
-  browser_pagination: true
-  max_browser_pages: 20
-  company_timeout: 180
-  url: https://www.uniqure.com/culture-careers/job-opportunities
-  render_wait_ms: 5000
-  scroll_passes: 5
-  follow_entry_links: true
+  platform: greenhouse
+  board: uniqurebiopharmabv
   enabled: true
   diagnostic: false
 - name: SkylineDx
