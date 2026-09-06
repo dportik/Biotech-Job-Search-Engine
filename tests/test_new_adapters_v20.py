@@ -46,6 +46,14 @@ def test_recruitee_public_offers(monkeypatch):
     j=list(a.fetch({'name':'Locus Biosciences','board':'locusbiosciences'}))[0]
     assert 'Microbiome' in j.title and j.description=='metagenomics'
 
+def test_recruitee_location_name_shadowed_by_company_name(monkeypatch):
+    a=RecruiteeAdapter()
+    monkeypatch.setattr(a,'get_json',lambda url:{'offers':[{'id':3,'status':'published','title':'Regulatory Affairs Lead',
+        'locations':[{'name':'Median Technologies','city':'Valbonne','state':'Provence-Alpes-Côte-d’Azur','country':'France'}],
+        'description':'<p>oncology imaging</p>'}]})
+    j=list(a.fetch({'name':'Median Technologies','board':'mediantechnologies'}))[0]
+    assert 'Valbonne' in j.location and 'France' in j.location and 'Median Technologies' not in j.location
+
 def test_oracle_server_rendered_jsonld():
     base='https://oracle.example/jobs'
     detail='https://oracle.example/job/123'
