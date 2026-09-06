@@ -2306,3 +2306,124 @@ companies:
   page_size: 25
   max_pages: 10
   diagnostic: false
+- name: Isomorphic Labs
+  priority: Tier 1
+  platform: greenhouse
+  board: isomorphiclabs
+  focus: AI-designed small-molecule drug discovery (DeepMind spinoff)
+  enabled: true
+  diagnostic: false
+- name: Genomics plc
+  priority: Tier 1
+  platform: ashby
+  board: genomics
+  focus: AI/machine learning on population-scale genomic data, polygenic risk scoring
+  enabled: true
+  diagnostic: false
+- name: Congenica
+  priority: Tier 2
+  platform: career_page
+  url: https://www.congenica.com/careers/
+  focus: AI-assisted genomic diagnostics interpretation
+  enabled: true
+  diagnostic: false
+- name: Median Technologies
+  priority: Tier 1
+  platform: recruitee
+  board: mediantechnologies
+  focus: AI/computer vision imaging biomarkers for oncology (iBiopsy platform)
+  enabled: true
+  diagnostic: false
+- name: PostEra
+  priority: Tier 2
+  platform: lever
+  board: postera
+  focus: AI-driven computational chemistry for drug discovery
+  enabled: true
+  diagnostic: false
+- name: LabGenius
+  priority: Tier 1
+  platform: teamtailor
+  board: labgenius
+  focus: deep learning-driven protein/antibody engineering
+  enabled: true
+  diagnostic: false
+- name: Kaiko.ai
+  priority: Tier 1
+  platform: teamtailor
+  board: kaiko
+  domain: jobs.kaiko.ai
+  focus: multimodal foundation models for oncology across imaging, pathology, and genomics
+  enabled: true
+  diagnostic: false
+- name: Aiforia Technologies
+  priority: Tier 1
+  platform: teamtailor
+  board: aiforia
+  domain: careers.aiforia.com
+  focus: deep learning pathology image analysis for tissue diagnostics
+  enabled: true
+  diagnostic: false
+- name: Antiverse
+  priority: Tier 2
+  platform: teamtailor
+  board: antiverse
+  domain: careers.antiverse.io
+  focus: AI-driven antibody discovery and optimization
+  enabled: true
+  diagnostic: false
+- name: Quibim
+  priority: Tier 2
+  platform: personio
+  board: quibim
+  focus: AI-derived quantitative imaging biomarkers (radiomics)
+  enabled: true
+  diagnostic: false
+- name: mediaire
+  priority: Tier 2
+  platform: personio
+  board: mediaire
+  focus: deep learning-based brain MRI analysis and automated reporting
+  enabled: true
+  diagnostic: false
+- name: Vara
+  priority: Tier 1
+  platform: personio
+  board: vara
+  focus: deep learning AI for mammography-based breast cancer screening
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  note: Personio board confirmed live and correctly wired; no open positions at time of adding.
+- name: Aiosyn
+  priority: Tier 2
+  platform: career_page
+  url: https://www.aiosyn.com/career/
+  focus: AI histopathology image analysis (kidney, liver, brain, atherosclerosis)
+  default_location: Nijmegen, Netherlands
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  note: Static page confirmed live with explicit "no open positions" state; no ATS backing, will pick up new roles when posted as ordinary links.
+- name: Elypta
+  priority: Tier 2
+  platform: career_page
+  url: https://www.elypta.com/career
+  focus: AI-driven liquid biopsy (GAGome) for early cancer detection
+  default_location: Sweden
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  note: Static Webflow page confirmed live with explicit "no items found" state; no ATS backing, will pick up new roles when posted as ordinary links.
+- name: Ochre Bio
+  priority: Tier 2
+  platform: browser_career
+  url: https://www.ochre-bio.com/careers/
+  focus: genomic deep phenotyping and AI-driven RNA therapeutics for liver disease
+  default_location: Oxford, United Kingdom
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  render_wait_ms: 4000
+  company_timeout: 120
+  note: Own careers page shows no jobs currently and open roles are otherwise scattered across investor job boards; kept enabled in case they start posting directly here. Confirmed empty via real Chromium render (0 links discovered), not a broken scraper.
