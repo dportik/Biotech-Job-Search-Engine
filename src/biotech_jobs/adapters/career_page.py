@@ -6,6 +6,14 @@ from biotech_jobs.models import Job
 import json, re, hashlib
 
 TITLE_HINT = re.compile(r"bioinform|computational|scientist|data science|data scientist|genomic|microbiom|metagenom|informatics|algorithm|research|director|manager|engineer|developer|software|application|analyst", re.I)
+# Page chrome some client-rendered detail pages emit as their only h1/h2 when the real
+# job title never reaches the plain (non-JS) HTML fetched for enrichment.
+GENERIC_HEADING = re.compile(
+    r"^(follow us|apply now|share this job|back to search( results)?|print|save (this )?job|"
+    r"similar jobs|related jobs|job alerts?|sign in|search jobs|join our talent community)$"
+    r"|has (been filled|expired|closed)|no longer (available|accepting applications|active)|position (has been|is) closed",
+    re.I,
+)
 EXTERNAL_JOB_HOST_HINTS = ("greenhouse.io","lever.co","ashbyhq.com","recruitee.com","gem.com","oraclecloud.com","smartrecruiters.com","myworkdayjobs.com","jobvite.com","icims.com","workable.com","isolvedhire.com","jibecdn.com")
 
 
@@ -60,8 +68,8 @@ class CareerPageAdapter(BaseAdapter):
             if href in emitted or href.rstrip('/')==url.rstrip('/') or not text or not TITLE_HINT.search(text): continue
             target_host=urlparse(href).netloc
             if target_host!=host and not any(d in target_host or d in href for d in EXTERNAL_JOB_HOST_HINTS): continue
-            if not any(k in href.lower() for k in ["/job","/career","/position","/opening","apply"]): continue
-            title=text[:180]; location=""; desc=""; raw={}; sid=hashlib.sha1(href.encode()).hexdigest()[:16]
+            if not any(k in href.lower() for k in ["/job","/career","/position","/opening","/vacancy","/vacature","apply"]): continue
+            title=text[:180]; location=company.get("default_location",""); desc=""; raw={}; sid=hashlib.sha1(href.encode()).hexdigest()[:16]
             if used<budget:
                 used+=1
                 try:
@@ -70,8 +78,10 @@ class CareerPageAdapter(BaseAdapter):
                     if x:
                         j=_from_jsonld(company,x,href); emitted.add(j.url); yield j; continue
                     desc=ss.get_text(" ",strip=True)[:12000]
-                    h1=ss.find(["h1","h2"])
-                    if h1 and TITLE_HINT.search(h1.get_text(" ",strip=True)): title=h1.get_text(" ",strip=True)[:180]
+                    h1=ss.find("h1") or ss.find("h2")
+                    h1_text=h1.get_text(" ",strip=True) if h1 else ""
+                    if h1_text and TITLE_HINT.search(h1_text) and not GENERIC_HEADING.search(h1_text):
+                        title=h1_text[:180]
                 except Exception: pass
             emitted.add(href)
             yield Job(company=company["name"],title=title,location=location,url=href,source="career_page",source_id=sid,description=desc,raw=raw)
@@ -101,6 +111,7 @@ class CareerPageAdapter(BaseAdapter):
                     if nxt and nxt.name not in {"h4","h5"}:
                         txt=nxt.get_text(" ",strip=True)
                         if 0 < len(txt) < 120: loc=txt
+                    loc=loc or company.get("default_location","")
                     sid=hashlib.sha1((url+title+loc).encode()).hexdigest()[:16]
                     synthetic=url+"#"+re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")
                     if synthetic in emitted: continue

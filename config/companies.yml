@@ -756,13 +756,10 @@ companies:
   diagnostic: false
 - name: GeneDx
   priority: Tier 1
-  platform: browser_career
+  platform: greenhouse
+  board: genedx
   enabled: true
-  url: https://www.genedx.com/careers/openings
   focus: clinical genomics
-  render_wait_ms: 4000
-  scroll_passes: 5
-  max_detail_requests: 30
   note: GeneDx recruiting uses Greenhouse communications but the current openings
     page is client-rendered; browser collector discovers rendered job links.
   diagnostic: false
@@ -884,13 +881,12 @@ companies:
   diagnostic: false
 - name: Thermo Fisher Scientific
   priority: Tier 2
-  platform: browser_career
+  platform: phenompeople
   enabled: true
   url: https://jobs.thermofisher.com/global/en/search-results
   focus: sequencing/life-science tools
-  render_wait_ms: 4000
-  scroll_passes: 6
-  max_detail_requests: 30
+  max_pages: 150
+  company_timeout: 150
   note: Dynamic enterprise careers search; rendered browser collector used instead
     of static page parser.
   diagnostic: false
@@ -966,6 +962,9 @@ companies:
   priority: Tier 2
   focus: life science tools; diagnostics; genomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://careers.bio-rad.com/homepage
   enabled: true
   diagnostic: false
@@ -973,6 +972,9 @@ companies:
   priority: Tier 2
   focus: life science instrumentation; spatial/proteomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.bruker.com/en/careers/career-opportunities.html
   enabled: true
   diagnostic: false
@@ -982,6 +984,9 @@ companies:
   priority: Tier 2
   focus: diagnostics; informatics; genomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://jobs.revvity.com/search-jobs
   enabled: true
   diagnostic: false
@@ -1015,20 +1020,28 @@ companies:
   priority: Tier 2
   focus: genomics services; biobanking; sequencing
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://careers.azenta.com/
   enabled: true
   diagnostic: false
 - name: Labcorp
   priority: Tier 2
   focus: clinical genomics; diagnostics
-  platform: browser_career
+  platform: phenompeople
   url: https://careers.labcorp.com/global/en/search-results
   enabled: true
+  max_pages: 150
+  company_timeout: 150
   diagnostic: false
 - name: Quest Diagnostics
   priority: Tier 2
   focus: clinical diagnostics; genomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://careers.questdiagnostics.com/search-jobs
   enabled: true
   diagnostic: false
@@ -1036,6 +1049,9 @@ companies:
   priority: Tier 1
   focus: oncology genomics; diagnostics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.neogenomics.com/about-neogenomics
   enabled: true
   diagnostic: false
@@ -1091,11 +1107,15 @@ companies:
   follow_entry_links: true
   log_external_links: true
   browser_pagination: true
-  max_browser_pages: 3
+  max_browser_pages: 20
+  company_timeout: 180
 - name: Charles River Laboratories
   priority: Tier 3
   focus: preclinical; genomics services
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://jobs.criver.com/
   enabled: true
   diagnostic: false
@@ -1113,6 +1133,9 @@ companies:
   priority: Tier 1
   focus: microbial genomics; sequencing; food safety
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.clearlabs.com/careers/
   enabled: true
   diagnostic: false
@@ -1129,18 +1152,19 @@ companies:
   priority: Tier 1
   focus: microbiome; diagnostics; RNA biomarkers
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://geneoscopy.com/careers/
   enabled: true
   diagnostic: false
 - name: MyOme
   priority: Tier 1
   focus: clinical genomics; whole-genome analysis
-  platform: browser_career
-  url: https://myome.com/about-us/careers
+  platform: greenhouse
+  board: myome
   enabled: true
   diagnostic: false
-  follow_entry_links: true
-  render_wait_ms: 3500
   note: Current careers page advertises open positions and contains Greenhouse integration.
 - name: Microbiome Insights
   priority: Tier 1
@@ -1187,6 +1211,9 @@ companies:
   priority: Tier 1
   focus: metagenomics; microbiome diagnostics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://microba.com/careers/
   enabled: true
   diagnostic: false
@@ -1246,7 +1273,8 @@ companies:
   render_wait_ms: 4500
   log_external_links: true
   browser_pagination: true
-  max_browser_pages: 3
+  max_browser_pages: 20
+  company_timeout: 180
   entry_text_terms:
   - open positions
   - join our team
@@ -1269,6 +1297,9 @@ companies:
   priority: Tier 1
   focus: microbiome therapeutics; metagenomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://microbiotica.com/
   enabled: true
   diagnostic: false
@@ -1285,6 +1316,9 @@ companies:
   priority: Tier 1
   focus: microbiome; probiotics; metagenomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://fitbiomics.com/
   enabled: true
   diagnostic: false
@@ -1346,6 +1380,9 @@ companies:
   priority: Tier 2
   focus: cell therapy; computational biology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: arsenalbio
   enabled: true
   diagnostic: false
@@ -1355,6 +1392,9 @@ companies:
   priority: Tier 2
   focus: cell therapy; oncology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: lyell
   enabled: true
   diagnostic: false
@@ -1364,6 +1404,9 @@ companies:
   priority: Tier 2
   focus: cell therapy; genomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: allogene
   enabled: true
   diagnostic: false
@@ -1382,6 +1425,9 @@ companies:
   priority: Tier 2
   focus: cell therapy; computational biology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   enabled: true
   diagnostic: false
   url: https://www.centurytx.com/join-us/
@@ -1430,6 +1476,9 @@ companies:
   priority: Tier 2
   focus: cell therapy; RNA
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   enabled: true
   diagnostic: false
   url: https://www.cartesiantherapeutics.com/careers/
@@ -1439,6 +1488,9 @@ companies:
   priority: Tier 1
   focus: CRISPR; genomic innovation
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.intelliatx.com/careers/join-us/
   enabled: true
   diagnostic: false
@@ -1464,21 +1516,26 @@ companies:
   priority: Tier 2
   focus: CRISPR; genetic medicine
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.editasmedicine.com/careers/
   enabled: true
   diagnostic: false
 - name: eGenesis
   priority: Tier 2
   focus: gene editing; xenotransplantation
-  platform: browser_career
-  url: https://egenesisbio.com/careers
+  platform: lever
+  board: egenesisbio
   enabled: true
   diagnostic: false
-  render_wait_ms: 4000
 - name: Arbor Biotechnologies
   priority: Tier 1
   focus: CRISPR; computational discovery
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://arbor.bio/careers/
   enabled: true
   diagnostic: false
@@ -1496,6 +1553,9 @@ companies:
   priority: Tier 2
   focus: rare disease; gene therapy
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.ultragenyx.com/join-our-team/current-opportunities/
   enabled: true
   diagnostic: false
@@ -1503,9 +1563,13 @@ companies:
 - name: Sarepta Therapeutics
   priority: Tier 2
   focus: genetic medicine; RNA; gene therapy
-  platform: browser_career
-  url: https://www.sarepta.com/join-us
+  platform: workday
+  host: sarepta.wd5.myworkdayjobs.com
+  tenant: sarepta
+  board: sarepta_external
   enabled: true
+  page_size: 20
+  max_pages: 50
   diagnostic: false
 - name: Ionis Pharmaceuticals
   priority: Tier 2
@@ -1520,6 +1584,9 @@ companies:
   priority: Tier 2
   focus: RNAi; genomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://arrowheadpharma.com/careers/
   enabled: true
   diagnostic: false
@@ -1527,6 +1594,9 @@ companies:
   priority: Tier 2
   focus: RNA medicine; genomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   enabled: true
   diagnostic: false
   url: https://wavelifesciences.com/careers/
@@ -1578,6 +1648,9 @@ companies:
   priority: Tier 2
   focus: infectious disease; computational biology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: virbiotechnology
   enabled: true
   url: https://www.vir.bio/careers/
@@ -1586,6 +1659,9 @@ companies:
   priority: Tier 2
   focus: neurodegeneration; genetics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: denalitherapeutics
   enabled: true
   url: https://www.denalitherapeutics.com/careers/
@@ -1596,6 +1672,9 @@ companies:
   priority: Tier 2
   focus: precision neuroscience; data science
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   enabled: true
   diagnostic: false
   url: https://www.neumoratx.com/careers/
@@ -1605,6 +1684,9 @@ companies:
   priority: Tier 3
   focus: precision medicine; neuroscience
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.biohaven.com/careers
   enabled: true
   diagnostic: false
@@ -1642,6 +1724,9 @@ companies:
   priority: Tier 3
   focus: precision oncology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.kuraoncology.com/careers/
   enabled: true
   diagnostic: false
@@ -1650,6 +1735,9 @@ companies:
   priority: Tier 3
   focus: oncology; biomarkers
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: arcusbiosciences
   enabled: true
   url: https://arcusbio.com/current-opportunities/
@@ -1659,14 +1747,17 @@ companies:
 - name: Iovance Biotherapeutics
   priority: Tier 3
   focus: cell therapy; oncology
-  platform: browser_career
-  url: https://www.iovance.com/careers/
+  platform: greenhouse
+  board: iovancebiotherapeutics
   enabled: true
   diagnostic: false
 - name: ImmunityBio
   priority: Tier 3
   focus: immunotherapy; oncology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://immunitybio.com/careers/
   enabled: true
   diagnostic: false
@@ -1674,6 +1765,9 @@ companies:
   priority: Tier 2
   focus: oncology; computational discovery
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   enabled: true
   diagnostic: false
   url: https://januxrx.com/careers/
@@ -1682,18 +1776,19 @@ companies:
 - name: IDEAYA Biosciences
   priority: Tier 2
   focus: precision oncology; biomarkers
-  platform: browser_career
-  board: ideayabiosciences
+  platform: workday
+  host: ideayabio.wd501.myworkdayjobs.com
+  tenant: ideayabio
+  board: External
   enabled: true
-  url: https://www.ideayabio.com/careers
-  diagnostic: false
+  page_size: 20
+  max_pages: 50
 - name: Nurix Therapeutics
   priority: Tier 2
   focus: targeted protein degradation; genomics
-  platform: browser_career
-  board: nurixtx
+  platform: greenhouse
+  board: nurix
   enabled: true
-  url: https://www.nurixtx.com/explore-jobs/
   heading_jobs: true
   diagnostic: false
   render_wait_ms: 4000
@@ -1701,6 +1796,9 @@ companies:
   priority: Tier 2
   focus: targeted protein degradation
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: kymeratx
   enabled: true
   url: https://www.kymeratx.com/careers-culture/working-at-kymera/
@@ -1711,6 +1809,9 @@ companies:
   priority: Tier 3
   focus: targeted protein degradation; oncology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   enabled: true
   diagnostic: false
   url: https://c4therapeutics.com/careers/
@@ -1729,6 +1830,9 @@ companies:
   priority: Tier 3
   focus: targeted protein degradation
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.arvinas.com/careers/
   enabled: true
   diagnostic: false
@@ -1750,6 +1854,9 @@ companies:
   priority: Tier 2
   focus: AI drug discovery; protein design
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   board: absci
   enabled: true
   url: https://www.absci.com/career/
@@ -1764,12 +1871,11 @@ companies:
   enabled: true
   diagnostic: false
 - name: Owkin
-  priority: Tier 2
-  focus: AI; multimodal biology; oncology
-  platform: browser_career
+  priority: Tier 1
+  focus: AI; multimodal biology; oncology; biomedical data science
+  platform: ashby
   board: owkin
   enabled: true
-  url: https://www.owkin.com/careers
   diagnostic: false
 - name: Flatiron Health
   priority: Tier 2
@@ -1803,6 +1909,9 @@ companies:
   priority: Tier 2
   focus: proteomics; computational biology
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   enabled: true
   diagnostic: false
   url: https://seer.bio/careers/
@@ -1812,6 +1921,9 @@ companies:
   priority: Tier 3
   focus: biomarkers; diagnostics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://www.quanterix.com/careers/
   enabled: true
   diagnostic: false
@@ -1827,11 +1939,15 @@ companies:
   render_wait_ms: 5500
   log_external_links: true
   browser_pagination: true
-  max_browser_pages: 3
+  max_browser_pages: 20
+  company_timeout: 180
 - name: Cytek Biosciences
   priority: Tier 3
   focus: single-cell; flow cytometry
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://cytekbio.com/careers/
   enabled: true
   diagnostic: false
@@ -1846,6 +1962,9 @@ companies:
   priority: Tier 1
   focus: single-cell genomics; NGS
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://bioskryb.com/careers/
   enabled: true
   diagnostic: false
@@ -1854,6 +1973,457 @@ companies:
   priority: Tier 2
   focus: spatial transcriptomics; genomics
   platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
   url: https://resolvebiosciences.com/careers/
   enabled: true
   diagnostic: false
+- name: Sobi (Swedish Orphan Biovitrum)
+  priority: Tier 2
+  platform: smartrecruiters
+  board: Sobi
+  focus: rare disease/hematology
+  enabled: true
+  diagnostic: false
+- name: Enpicom
+  priority: Tier 1
+  platform: recruitee
+  board: enpicom
+  focus: immunogenomics bioinformatics software
+  enabled: true
+  diagnostic: false
+- name: GenDx
+  priority: Tier 1
+  platform: career_page
+  url: https://www.gendx.com/about-us/careers/
+  focus: transplant diagnostics/NGS bioinformatics
+  default_location: Utrecht, Netherlands
+  enabled: true
+  diagnostic: false
+- name: Galapagos NV
+  priority: Tier 2
+  platform: recruitee
+  board: glpg
+  focus: computational biology/drug discovery
+  enabled: true
+  zero_result_verified: false
+  diagnostic: false
+- name: Genmab
+  priority: Tier 2
+  platform: workday
+  host: genmab.wd3.myworkdayjobs.com
+  tenant: genmab
+  board: Genmab_Careers_Site
+  focus: antibody therapeutics/computational biology
+  enabled: true
+  page_size: 20
+  max_pages: 50
+  zero_result_verified: false
+  diagnostic: false
+- name: ProQR Therapeutics
+  priority: Tier 2
+  platform: teamtailor
+  board: proqrtherapeuticsbv
+  focus: RNA editing therapeutics
+  enabled: true
+  diagnostic: false
+- name: Cradle
+  priority: Tier 1
+  platform: ashby
+  board: cradlebio
+  focus: AI protein design/generative biology
+  enabled: true
+  diagnostic: false
+- name: Aqemia
+  priority: Tier 2
+  platform: lever
+  board: aqemia.com
+  focus: AI drug discovery/computational chemistry
+  enabled: true
+  diagnostic: false
+- name: Leyden Labs
+  priority: Tier 2
+  platform: recruitee
+  board: leydenlabs
+  focus: biodefense/antiviral therapeutics
+  enabled: true
+  diagnostic: false
+- name: Aignostics
+  priority: Tier 1
+  platform: teamtailor
+  board: aignostics
+  focus: AI digital pathology
+  enabled: true
+  diagnostic: false
+- name: DNA Script
+  priority: Tier 2
+  platform: greenhouse
+  board: dnascript
+  focus: enzymatic DNA synthesis/genomics
+  enabled: true
+  diagnostic: false
+- name: Relation Therapeutics
+  priority: Tier 1
+  platform: ashby
+  board: relationrx
+  focus: AI drug discovery/computational biology
+  enabled: true
+  diagnostic: false
+- name: argenx
+  priority: Tier 1
+  platform: workday
+  host: argenx.wd3.myworkdayjobs.com
+  tenant: argenx
+  board: External_Careers
+  focus: immunology/antibody therapeutics
+  enabled: true
+  page_size: 20
+  max_pages: 50
+  diagnostic: false
+- name: GenomeScan
+  priority: Tier 1
+  platform: recruitee
+  board: genomescan
+  focus: NGS sequencing services/bioinformatics
+  enabled: true
+  diagnostic: false
+- name: Hartwig Medical Foundation
+  priority: Tier 1
+  focus: cancer genomics/data
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://www.hartwigmedicalfoundation.nl/en/vacancies/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  diagnostic: false
+- name: KeyGene
+  priority: Tier 2
+  focus: plant genomics/bioinformatics
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://www.keygene.com/careers/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  diagnostic: false
+- name: ZoBio
+  priority: Tier 2
+  focus: structure-based drug design/computational chemistry
+  platform: browser_career
+  url: https://www.zobio.com/careers/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: BaseClear
+  priority: Tier 1
+  focus: microbial genomics/sequencing services
+  platform: browser_career
+  url: https://www.baseclear.com/career/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: Merck KGaA
+  priority: Tier 2
+  focus: pharma R&D
+  platform: phenompeople
+  url: https://careers.merckgroup.com/global/en/search-results
+  enabled: true
+  max_pages: 150
+  company_timeout: 150
+  diagnostic: false
+- name: UCB
+  priority: Tier 2
+  focus: pharma/biologics
+  platform: phenompeople
+  url: https://careers.ucb.com/global/en/search-results
+  enabled: true
+  max_pages: 150
+  company_timeout: 150
+  diagnostic: false
+- name: Sanofi
+  priority: Tier 2
+  focus: pharma R&D
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://jobs.sanofi.com/en/search-jobs
+  render_wait_ms: 6000
+  scroll_passes: 5
+  enabled: true
+  diagnostic: false
+- name: Orion Corporation
+  priority: Tier 2
+  focus: pharma (Finland)
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://www.orion.fi/en/careers/
+  render_wait_ms: 4000
+  scroll_passes: 4
+  enabled: true
+  diagnostic: false
+- name: Ncardia
+  priority: Tier 1
+  focus: iPSC technology/stem cell science
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://ncardia.com/careers/
+  render_wait_ms: 4500
+  scroll_passes: 4
+  enabled: true
+  diagnostic: false
+- name: Ipsen
+  priority: Tier 2
+  platform: workday
+  host: ipsen.wd103.myworkdayjobs.com
+  tenant: ipsen
+  board: Ipsen_Careers
+  enabled: true
+  page_size: 20
+  max_pages: 200
+  diagnostic: false
+- name: Zealand Pharma
+  priority: Tier 2
+  focus: peptide therapeutics
+  platform: workday
+  host: zealandpharma.wd3.myworkdayjobs.com
+  tenant: zealandpharma
+  board: External
+  enabled: true
+  page_size: 20
+  max_pages: 200
+  diagnostic: false
+- name: Pharming Group
+  priority: Tier 2
+  focus: rare disease biopharmaceuticals
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://careers.pharming.com/go/All-jobs/9002855/
+  render_wait_ms: 5000
+  scroll_passes: 5
+  follow_entry_links: true
+  enabled: true
+  diagnostic: false
+- name: uniQure
+  priority: Tier 1
+  focus: gene therapy
+  platform: greenhouse
+  board: uniqurebiopharmabv
+  enabled: true
+  diagnostic: false
+- name: SkylineDx
+  priority: Tier 2
+  focus: molecular diagnostics/oncology
+  platform: browser_career
+  url: https://www.skylinedx.com/jobs
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: Byondis
+  priority: Tier 2
+  focus: antibody-drug conjugates/oncology
+  platform: browser_career
+  url: https://careers.byondis.com/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: Citryll
+  priority: Tier 1
+  focus: NETosis-targeted immunology
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://citryll.com/careers/
+  render_wait_ms: 5000
+  scroll_passes: 3
+  enabled: true
+  diagnostic: false
+- name: Sanquin
+  priority: Tier 1
+  focus: blood/immunology research
+  platform: browser_career
+  browser_pagination: true
+  max_browser_pages: 20
+  company_timeout: 180
+  url: https://www.sanquin.nl/en/working-at/vacancies?page=0
+  render_wait_ms: 6000
+  scroll_passes: 4
+  enabled: true
+  diagnostic: false
+- name: VectorY Therapeutics
+  priority: Tier 1
+  focus: gene therapy/AAV vectors
+  platform: browser_career
+  url: https://www.vectorytx.com/careers
+  render_wait_ms: 5000
+  scroll_passes: 4
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: Servier Nederland
+  priority: Tier 2
+  focus: pharma (oncology/hematology)
+  platform: browser_career
+  url: https://servier.nl/vacature-key-account-manager/
+  render_wait_ms: 4000
+  scroll_passes: 3
+  enabled: true
+  zero_result_verified: true
+  diagnostic: false
+- name: BioNTech
+  priority: Tier 2
+  focus: mRNA therapeutics/vaccines (incl. former CureVac operations)
+  platform: successfactors
+  url: https://jobs.biontech.com/
+  page_size: 25
+  max_pages: 10
+  diagnostic: false
+- name: Novo Nordisk
+  priority: Tier 2
+  platform: successfactors
+  url: https://careers.novonordisk.com/
+  page_size: 25
+  max_pages: 10
+  diagnostic: false
+- name: Isomorphic Labs
+  priority: Tier 1
+  platform: greenhouse
+  board: isomorphiclabs
+  focus: AI-designed small-molecule drug discovery (DeepMind spinoff)
+  enabled: true
+  diagnostic: false
+- name: Genomics plc
+  priority: Tier 1
+  platform: ashby
+  board: genomics
+  focus: AI/machine learning on population-scale genomic data, polygenic risk scoring
+  enabled: true
+  diagnostic: false
+- name: Congenica
+  priority: Tier 2
+  platform: career_page
+  url: https://www.congenica.com/careers/
+  focus: AI-assisted genomic diagnostics interpretation
+  enabled: true
+  diagnostic: false
+- name: Median Technologies
+  priority: Tier 1
+  platform: recruitee
+  board: mediantechnologies
+  focus: AI/computer vision imaging biomarkers for oncology (iBiopsy platform)
+  enabled: true
+  diagnostic: false
+- name: PostEra
+  priority: Tier 2
+  platform: lever
+  board: postera
+  focus: AI-driven computational chemistry for drug discovery
+  enabled: true
+  diagnostic: false
+- name: LabGenius
+  priority: Tier 1
+  platform: teamtailor
+  board: labgenius
+  focus: deep learning-driven protein/antibody engineering
+  enabled: true
+  diagnostic: false
+- name: Kaiko.ai
+  priority: Tier 1
+  platform: teamtailor
+  board: kaiko
+  domain: jobs.kaiko.ai
+  focus: multimodal foundation models for oncology across imaging, pathology, and genomics
+  enabled: true
+  diagnostic: false
+- name: Aiforia Technologies
+  priority: Tier 1
+  platform: teamtailor
+  board: aiforia
+  domain: careers.aiforia.com
+  focus: deep learning pathology image analysis for tissue diagnostics
+  enabled: true
+  diagnostic: false
+- name: Antiverse
+  priority: Tier 2
+  platform: teamtailor
+  board: antiverse
+  domain: careers.antiverse.io
+  focus: AI-driven antibody discovery and optimization
+  enabled: true
+  diagnostic: false
+- name: Quibim
+  priority: Tier 2
+  platform: personio
+  board: quibim
+  focus: AI-derived quantitative imaging biomarkers (radiomics)
+  enabled: true
+  diagnostic: false
+- name: mediaire
+  priority: Tier 2
+  platform: personio
+  board: mediaire
+  focus: deep learning-based brain MRI analysis and automated reporting
+  enabled: true
+  diagnostic: false
+- name: Vara
+  priority: Tier 1
+  platform: personio
+  board: vara
+  focus: deep learning AI for mammography-based breast cancer screening
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  note: Personio board confirmed live and correctly wired; no open positions at time of adding.
+- name: Aiosyn
+  priority: Tier 2
+  platform: career_page
+  url: https://www.aiosyn.com/career/
+  focus: AI histopathology image analysis (kidney, liver, brain, atherosclerosis)
+  default_location: Nijmegen, Netherlands
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  note: Static page confirmed live with explicit "no open positions" state; no ATS backing, will pick up new roles when posted as ordinary links.
+- name: Elypta
+  priority: Tier 2
+  platform: career_page
+  url: https://www.elypta.com/career
+  focus: AI-driven liquid biopsy (GAGome) for early cancer detection
+  default_location: Sweden
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  note: Static Webflow page confirmed live with explicit "no items found" state; no ATS backing, will pick up new roles when posted as ordinary links.
+- name: Ochre Bio
+  priority: Tier 2
+  platform: browser_career
+  url: https://www.ochre-bio.com/careers/
+  focus: genomic deep phenotyping and AI-driven RNA therapeutics for liver disease
+  default_location: Oxford, United Kingdom
+  enabled: true
+  diagnostic: false
+  zero_result_verified: true
+  render_wait_ms: 4000
+  company_timeout: 120
+  note: Own careers page shows no jobs currently and open roles are otherwise scattered across investor job boards; kept enabled in case they start posting directly here. Confirmed empty via real Chromium render (0 links discovered), not a broken scraper.

@@ -6,10 +6,19 @@ from .base import BaseAdapter
 from biotech_jobs.models import Job
 
 TITLE_HINT = re.compile(r"bioinform|computational|scientist|data science|data scientist|genomic|microbiom|metagenom|informatics|algorithm|research|director|manager|engineer|application|developer|analyst", re.I)
-JOB_HREF = re.compile(r"(/job/|/jobs/|/position/|/positions/|/opening/|/openings/|jobid=|gh_jid=|jobId=|requisition|careersection)", re.I)
+JOB_HREF = re.compile(r"(/job/|/jobs/|/position/|/positions/|/opening/|/openings/|/vacancy/|/vacancies/|/vacature/|/vacatures/|jobid=|gh_jid=|jobId=|requisition|careersection)", re.I)
 DEFAULT_ENTRY_TEXT = r"(search jobs|view all jobs|current opportunities|current openings|explore job opportunities|explore open positions|view openings|job openings|open roles|see current opportunities|view our open roles|find job openings|view and apply to open positions|career center)"
 ENTRY_TEXT = re.compile(DEFAULT_ENTRY_TEXT, re.I)
 ATS_HOSTS = ("greenhouse.io","lever.co","ashbyhq.com","gem.com","myworkdayjobs.com","oraclecloud.com","smartrecruiters.com","successfactors.com","phenompeople.com","icims.com","jibecdn.com","workforcenow.adp.com","jobvite.com","breezy.hr")
+# Page chrome that some client-rendered detail pages emit as their only h1/h2 when the
+# real job title never reaches the plain (non-JS) HTML fetched for enrichment. Never trust
+# these as a job title even if it's the only heading found.
+GENERIC_HEADING = re.compile(
+    r"^(follow us|apply now|share this job|back to search( results)?|print|save (this )?job|"
+    r"similar jobs|related jobs|job alerts?|sign in|search jobs|join our talent community)$"
+    r"|has (been filled|expired|closed)|no longer (available|accepting applications|active)|position (has been|is) closed",
+    re.I,
+)
 
 
 def _likely_job_link(href: str, text: str, root_host: str) -> bool:
@@ -35,7 +44,7 @@ class BrowserCareerPageAdapter(BaseAdapter):
         url=company["url"]
         max_detail=int(company.get("max_detail_requests",30))
         root_host=urlparse(url).netloc
-        discovered=[]; seen=set(); frames_seen=0
+        discovered=[]; seen=set(); frames_seen=0; pages_visited=1
         with sync_playwright() as pw:
             browser=pw.chromium.launch(headless=True)
             page=browser.new_page()
@@ -85,16 +94,21 @@ class BrowserCareerPageAdapter(BaseAdapter):
                 collect_from_frames(page.frames,url)
                 if company.get("browser_pagination"):
                     maxp=int(company.get("max_browser_pages",4))
+                    next_text=re.compile(r"^(next|next page|>|›|»|load more|show more|view more( jobs)?)$",re.I)
                     for _page_no in range(2,maxp+1):
                         try:
-                            nxt=page.locator("a",has_text=re.compile(r"^(next|>|›|»)$",re.I))
+                            nxt=page.locator("a, button",has_text=next_text)
+                            if nxt.count()==0:
+                                nxt=page.locator('[aria-label*="next" i]:visible, [aria-label*="load more" i]:visible')
                             if nxt.count()==0: break
                             href=nxt.first.get_attribute("href")
                             if href:
                                 page.goto(urljoin(page.url,href),wait_until="domcontentloaded",timeout=max(30000,self.timeout*1000))
                             else:
+                                nxt.first.scroll_into_view_if_needed()
                                 nxt.first.click()
-                                page.wait_for_timeout(1500)
+                                page.wait_for_timeout(1800)
+                            pages_visited+=1
                             collect_from_frames(page.frames,page.url)
                         except Exception:
                             break
@@ -126,7 +140,7 @@ class BrowserCareerPageAdapter(BaseAdapter):
                 if browser_error is not None:
                     raise browser_error
 
-        self.last_stats={"pages":1,"details_enriched":0,"frames":frames_seen,"links_discovered":len(discovered)}
+        self.last_stats={"pages":pages_visited,"details_enriched":0,"frames":frames_seen,"links_discovered":len(discovered)}
         if company.get("log_external_links"):
             try:
                 ext=[]
@@ -146,19 +160,29 @@ class BrowserCareerPageAdapter(BaseAdapter):
         used=0
         for label,href in discovered:
             title=label; location=""; desc=""; raw={"listing_url":url}
-            # Enrich likely relevant jobs. Non-relevant postings are still retained for board-health tracking.
-            if TITLE_HINT.search(title or "") and used < max_detail:
+            # Enrich likely relevant jobs, or any link whose URL structurally looks like a job
+            # posting even when its visible text is a generic CTA ("View vacancy", "Apply now").
+            # Non-relevant postings are still retained for board-health tracking.
+            if (TITLE_HINT.search(title or "") or JOB_HREF.search(href or "")) and used < max_detail:
                 used += 1
                 try:
                     rr=self.session.get(href,timeout=self.timeout,allow_redirects=True); rr.raise_for_status()
                     soup=BeautifulSoup(rr.text,"html.parser")
-                    h1=soup.find(["h1","h2"])
-                    if h1 and len(h1.get_text(" ",strip=True)) < 200:
-                        title=h1.get_text(" ",strip=True)
+                    h1=soup.find("h1") or soup.find("h2")
+                    h1_text=h1.get_text(" ",strip=True) if h1 else ""
+                    if h1_text and len(h1_text) < 200 and not GENERIC_HEADING.search(h1_text):
+                        title=h1_text
                     desc=soup.get_text(" ",strip=True)[:16000]
-                    # Common location hints.
-                    m=re.search(r"(?:Location|Locations?)\s*[:\-]?\s*([A-Za-z][A-Za-z .,';/\-]{2,100})",desc,re.I)
-                    if m: location=m.group(1).strip()[:120]
+                    # Common location hints. Capped short and rejected if it swallowed nav/menu
+                    # chrome instead of a real place name (seen on sites where "Location" first
+                    # appears as a filter label before any real address text).
+                    m=re.search(r"(?:Location|Locations?)\s*[:\-]?\s*([A-Za-z][A-Za-z .,';/\-]{2,60})",desc,re.I)
+                    if m and not re.search(r"menu|talent community|search jobs|saved jobs|keyword",m.group(1),re.I):
+                        location=m.group(1).strip()[:120]
+                    if not location:
+                        # Fall back to a /job/<city-slug>/ segment some career sites embed in the URL.
+                        um=re.search(r"/job/([a-z][a-z\-]{2,40})/",href,re.I)
+                        if um: location=um.group(1).replace("-"," ").title()
                 except Exception:
                     pass
             sid=hashlib.sha1(href.encode()).hexdigest()[:20]
