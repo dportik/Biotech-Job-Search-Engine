@@ -87,6 +87,24 @@ def test_teamtailor_jsonfeed_normalization(monkeypatch):
     assert j.title=='Associate Director Biostatistics' and 'Leiden' in j.location and 'Netherlands' in j.location
     assert j.description=='Genomics and biostatistics role.'
 
+def test_teamtailor_custom_domain(monkeypatch):
+    a=TeamtailorAdapter()
+    feed={'items':[{
+        'id':'1','title':'ML Engineer, Pathology Foundation Models',
+        'url':'https://careers.example.com/jobs/1-ml-engineer',
+        'date_published':'2026-08-20T15:37:43+02:00',
+        'content_html':'<p>Deep learning on histopathology imaging.</p>',
+        '_jobposting':{'jobLocation':[{'address':{'addressLocality':'Amsterdam','addressCountry':'NL'}}]},
+    }]}
+    seen={}
+    def gj(url):
+        seen['url']=url
+        return feed
+    monkeypatch.setattr(a,'get_json',gj)
+    jobs=list(a.fetch({'name':'ExampleAI','board':'ignored-when-domain-set','domain':'careers.example.com'}))
+    assert seen['url']=='https://careers.example.com/jobs.json'
+    assert len(jobs)==1 and jobs[0].title=='ML Engineer, Pathology Foundation Models'
+
 def test_personio_xml_normalization():
     url='https://example.jobs.personio.de/xml'
     xml='''<?xml version="1.0" encoding="UTF-8"?>

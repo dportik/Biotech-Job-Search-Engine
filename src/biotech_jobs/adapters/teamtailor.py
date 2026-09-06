@@ -7,11 +7,15 @@ from biotech_jobs.models import Job
 class TeamtailorAdapter(BaseAdapter):
     """Teamtailor-hosted career sites expose a public, unauthenticated JSON Feed
     at https://<subdomain>.teamtailor.com/jobs.json. Each item carries a
-    schema.org JobPosting under `_jobposting`, which is where location lives."""
+    schema.org JobPosting under `_jobposting`, which is where location lives.
+
+    Some companies map a custom domain (e.g. careers.example.com) onto their
+    Teamtailor site instead of using the *.teamtailor.com subdomain; the same
+    jobs.json feed is served there too, so `domain` overrides the default host."""
 
     def fetch(self, company: dict):
-        subdomain = company["board"]
-        url = f"https://{subdomain}.teamtailor.com/jobs.json"
+        host = company.get("domain") or f"{company['board']}.teamtailor.com"
+        url = f"https://{host}/jobs.json"
         data = self.get_json(url)
         for x in data.get("items", []):
             jp = x.get("_jobposting") or {}
