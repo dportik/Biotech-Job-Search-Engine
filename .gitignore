@@ -9,6 +9,7 @@ venv/
 # Job-search state and generated reports
 output/
 previous-state/
+my_data/
 *.sqlite
 *.sqlite3
 ranked_jobs.csv
