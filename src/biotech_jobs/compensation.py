@@ -71,6 +71,8 @@ def _normalize_period(value: str, minimum: Optional[float], maximum: Optional[fl
         return "year"
     if any(x in text for x in ("month", "monthly")):
         return "month"
+    if "week" in text or "wk" in text:
+        return "week"
     # US biotech postings with five/six figure ranges are overwhelmingly annual.
     high = maximum if maximum is not None else minimum
     if high is not None:
@@ -94,15 +96,22 @@ def _currency(value: str) -> str:
     return ""
 
 
+PERIOD_SUFFIX = (
+    r"(?:\s*(?P<period>per\s+(?:year|hour|month|week)|/\s*(?:yr|year|hr|hour|wk|week)|"
+    r"annual(?:ly)?|year(?:ly)?|hour(?:ly)?|month(?:ly)?|week(?:ly)?)\b)?"
+)
+PERIOD_LABELS = {"year": "yr", "hour": "hr", "month": "mo", "week": "wk"}
+
+
 # Structured ATS strings such as "USD 150000-220000 year".
 STRUCTURED_RANGE = re.compile(
     r"(?P<currency>USD|CAD|GBP|EUR|US\$|C\$|\$|£|€)?\s*"
-    r"(?P<min>\d{2,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)\s*"
+    r"(?P<min>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)\s*"
     r"(?:-|–|—|to)\s*"
     r"(?:(?:USD|CAD|GBP|EUR|US\$|C\$|\$|£|€)\s*)?"
-    r"(?P<max>\d{2,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)"
+    r"(?P<max>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)"
     r"(?:\s*(?:USD|CAD|GBP|EUR))?"
-    r"(?:\s*(?P<period>per\s+(?:year|hour|month)|/\s*(?:yr|year|hr|hour)|annual(?:ly)?|year(?:ly)?|hour(?:ly)?|month(?:ly)?))?",
+    + PERIOD_SUFFIX,
     re.I,
 )
 
@@ -110,23 +119,23 @@ STRUCTURED_RANGE = re.compile(
 # e.g. "Pay Range: 100,000 - 140,000 USD" (seen on Tempus Workday postings).
 LABELED_RANGE = re.compile(
     r"(?:pay\s*range|salary\s*range|base\s*(?:pay|salary)|compensation(?:\s*range)?)\s*[:\-]?\s*"
-    r"(?P<min>\d{2,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)\s*"
+    r"(?P<min>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)\s*"
     r"(?:-|–|—|to)\s*"
-    r"(?P<max>\d{2,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)"
+    r"(?P<max>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)"
     r"(?:\s*(?P<currency>USD|CAD|GBP|EUR))?"
-    r"(?:\s*(?P<period>per\s+(?:year|hour|month)|/\s*(?:yr|year|hr|hour)|annual(?:ly)?|year(?:ly)?|hour(?:ly)?|month(?:ly)?))?",
+    + PERIOD_SUFFIX,
     re.I,
 )
 
 # Public posting prose. Require a currency marker to avoid dates/years being mistaken for pay.
 PROSE_RANGE = re.compile(
     r"(?P<currency>USD|CAD|GBP|EUR|US\$|C\$|\$|£|€)\s*"
-    r"(?P<min>\d{2,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)\s*"
+    r"(?P<min>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)\s*"
     r"(?:-|–|—|to)\s*"
     r"(?:(?:USD|CAD|GBP|EUR|US\$|C\$|\$|£|€)\s*)?"
-    r"(?P<max>\d{2,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)"
+    r"(?P<max>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?[kK]?)"
     r"(?:\s*(?:USD|CAD|GBP|EUR))?"
-    r"(?:\s*(?P<period>per\s+(?:year|hour|month)|/\s*(?:yr|year|hr|hour)|annual(?:ly)?|year(?:ly)?|hour(?:ly)?|month(?:ly)?))?",
+    + PERIOD_SUFFIX,
     re.I,
 )
 
@@ -144,7 +153,7 @@ def _parse_match(match: re.Match, source_text: str) -> CompensationInfo:
     else:
         display = f"{symbol}{_fmt_number(minimum)}–{symbol}{_fmt_number(maximum)}".strip()
     if period:
-        display += f"/{'yr' if period == 'year' else 'hr' if period == 'hour' else 'mo'}"
+        display += f"/{PERIOD_LABELS[period]}"
     return CompensationInfo(display, minimum, maximum, currency, period)
 
 
@@ -182,7 +191,7 @@ def parse_compensation(raw: str = "", description: str = "") -> CompensationInfo
         period = _normalize_period(m.groupdict().get("period") or "", minimum, maximum)
         display = f"${_fmt_number(minimum)}–${_fmt_number(maximum)}" if currency == "USD" else f"{currency} {_fmt_number(minimum)}–{_fmt_number(maximum)}"
         if period:
-            display += f"/{'yr' if period == 'year' else 'hr' if period == 'hour' else 'mo'}"
+            display += f"/{PERIOD_LABELS[period]}"
         return CompensationInfo(display, minimum, maximum, currency, period)
 
     candidates = []

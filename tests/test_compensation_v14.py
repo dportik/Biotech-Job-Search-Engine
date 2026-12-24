@@ -37,3 +37,14 @@ def test_greenhouse_html_parser_handles_exact_natera_shape():
     </div></div><div class="content-conclusion"><p>OUR OPPORTUNITY</p></div>'''
     info = parse_compensation("Not listed", html)
     assert info.text == "$130,900–$163,600/yr"
+
+
+def test_explicit_weekly_ranges_keep_their_period():
+    for raw, description in [
+        ("USD 1800-2200 weekly", ""),
+        ("", "Pay: $1,800 to $2,200 per week"),
+        ("", "Salary range: 1800 - 2200 USD/wk"),
+    ]:
+        info = parse_compensation(raw, description)
+        assert info.period == "week"
+        assert info.text == "$1,800–$2,200/wk"
