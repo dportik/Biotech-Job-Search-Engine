@@ -31,3 +31,24 @@ Prefer structured/public ATS endpoints when available. Do not add code intended 
 For ordinary bugs, open a GitHub issue with the company, adapter, error/warning, and a sanitized log excerpt. Never paste secrets into an issue.
 
 For security problems, follow `SECURITY.md`.
+
+### Spot-check weekly ranges
+
+For an optional check against real descriptions, run this from the repo root.
+The [Jobs API](https://thejobsapi.com/) provides a daily US sample without a key.
+This reads one page, prints only recognized weekly ranges and leaves the job store
+alone. The sample spans occupations, so use it for parsing checks only.
+
+```bash
+PYTHONPATH=src python - <<'PY'
+import requests
+from biotech_jobs.compensation import parse_compensation
+
+response = requests.get("https://api.thejobsapi.com/v1/demo/jobs?limit=100", timeout=15)
+response.raise_for_status()
+for job in response.json()["jobs"]:
+    pay = parse_compensation(description=job.get("description_text") or "")
+    if pay.period == "week":
+        print(pay.text)
+PY
+```
